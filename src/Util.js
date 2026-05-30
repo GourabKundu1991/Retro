@@ -1,4 +1,3 @@
-
 import { ToastAndroid, Alert, Platform } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -28,14 +27,14 @@ const api = async (url, method, header = null, body = null, formdata) => {
         url: url,
         data: data,
         headers: {
-          'authtoken': '!RetroFM@2023!=&audio$',
-          'accesstoken': tokenVal,
-        }
+          authtoken: '!RetroFM@2023!=&audio$',
+          accesstoken: tokenVal,
+        },
       });
       // console.log('utils==>', response.data);
       if (response?.data?.access_token_expired === true) {
         navigate('LogoutScreen');
-        return null
+        return null;
       }
       return response;
     } catch (error) {
@@ -45,8 +44,10 @@ const api = async (url, method, header = null, body = null, formdata) => {
       // //console.log('data', error.response.data.return);
       //console.log('data', error.response.data);
       //console.log('data-status', error.response.status);
-      if (error.response.data.return == true && error.response.data.status == false) {
-
+      if (
+        error.response.data.return == true &&
+        error.response.data.status == false
+      ) {
         // dispatch(logout());
         navigate('LogoutScreen');
       }
@@ -56,11 +57,10 @@ const api = async (url, method, header = null, body = null, formdata) => {
         return error.response;
         // dispatch(logout());
         // navigation.navigate('logout');
-
       }
     }
   }
-}
+};
 
 const apiFormdata = async (
   url,
@@ -92,8 +92,8 @@ const apiFormdata = async (
       data: body,
       headers: {
         'Content-Type': 'multipart/form-data',
-        'authtoken': '!RetroFM@2023!=&audio$',
-        'accesstoken': tokenVal,
+        authtoken: '!RetroFM@2023!=&audio$',
+        accesstoken: tokenVal,
       },
     });
     // console.log('response response ====> ', response.data);
@@ -116,11 +116,18 @@ const apiFormdata = async (
     //console.log('data', error.response.data);
     // ToastAndroid.show(error.response.data.message, ToastAndroid.SHORT);
     if (Platform.OS === 'ios') {
-      Alert.alert(error?.response?.data?.message ?? "Something went wrong");
+      Alert.alert(
+        'Error',
+        error?.response?.data?.message ?? 'Something went wrong',
+      );
     } else {
-      ToastAndroid.show(error?.response?.data?.message ?? "Something went wrong", ToastAndroid.SHORT);
+      ToastAndroid.show(
+        'Error',
+        error?.response?.data?.message ?? 'Something went wrong',
+        ToastAndroid.SHORT,
+      );
     }
-    return error
+    return error;
   }
 };
 
@@ -130,12 +137,24 @@ const userlogin = async body => {
 };
 
 const checkUserRegistered = async body => {
-  const response = await apiFormdata('check-user-already-registered', 'post', null, body, true);
+  const response = await apiFormdata(
+    'check-user-already-registered',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const sendcustomOtp = async body => {
-  const response = await apiFormdata('generate-custom-otp', 'post', null, body, true);
+  const response = await apiFormdata(
+    'generate-custom-otp',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -145,7 +164,13 @@ const getLanguage = async body => {
 };
 
 const setLanguage = async body => {
-  const response = await apiFormdata('update-user-language', 'post', null, body, true);
+  const response = await apiFormdata(
+    'update-user-language',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -164,9 +189,20 @@ const updateLastAppuseDataApi = async body => {
     ...body,
     device_type: Platform.OS,
     device_version: DeviceInfo.getVersion(),
-    model: DeviceInfo.getBrand() + "-" + DeviceInfo.getModel() + "-" + DeviceInfo.getSystemVersion(),
-  }
-  const response = await apiFormdata('store-app-last-used-details', 'post', null, param, true);
+    model:
+      DeviceInfo.getBrand() +
+      '-' +
+      DeviceInfo.getModel() +
+      '-' +
+      DeviceInfo.getSystemVersion(),
+  };
+  const response = await apiFormdata(
+    'store-app-last-used-details',
+    'post',
+    null,
+    param,
+    true,
+  );
   return response;
 };
 
@@ -176,22 +212,46 @@ const getBanners = async body => {
 };
 
 const getSaturdayNightStories = async body => {
-  const response = await apiFormdata('get-saturday-nights', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-saturday-nights',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const getReferralData = async body => {
-  const response = await apiFormdata('get-referral-details', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-referral-details',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const submitWithdrawl = async body => {
-  const response = await apiFormdata('submit-withdraw-request', 'post', null, body, true);
+  const response = await apiFormdata(
+    'submit-withdraw-request',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const getSubscriptionStatus = async body => {
-  const response = await apiFormdata('check-subscription-status', 'post', null, body, true);
+  const response = await apiFormdata(
+    'check-subscription-status',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -201,32 +261,68 @@ const getHomeData = async body => {
 };
 
 const getPlanEligibility = async body => {
-  const response = await apiFormdata('get-google-play-subscription-eligibility', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-google-play-subscription-eligibility',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const getPlanData = async body => {
-  const response = await apiFormdata('get-subscriptions', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-subscriptions',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const getPaymentDetailsData = async body => {
-  const response = await apiFormdata('get-payment-details', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-payment-details',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const updatePaymentStatusData = async body => {
-  const response = await apiFormdata('update-payment-response', 'post', null, body, true);
+  const response = await apiFormdata(
+    'update-payment-response',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const sendVerificationEmail = async body => {
-  const response = await apiFormdata('send-verification-email', 'post', null, body, true);
+  const response = await apiFormdata(
+    'send-verification-email',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const getSeriesDetails = async body => {
-  const response = await apiFormdata('get-series-details', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-series-details',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -236,21 +332,39 @@ const getSettingsData = async body => {
 };
 
 const getFavouriteSeries = async body => {
-  const response = await api('get-user-favourite-series', 'get', null, body, false);
+  const response = await api(
+    'get-user-favourite-series',
+    'get',
+    null,
+    body,
+    false,
+  );
   return response;
 };
 
 const updateProfile = async body => {
   const header = {
     'Content-Type': 'multipart/form-data',
-  }
+  };
   // console.log(JSON.stringify(body));
-  const response = await apiFormdata('update-profile', 'post', null, body, true);
+  const response = await apiFormdata(
+    'update-profile',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const fetchLikeDislikeSeries = async body => {
-  const response = await apiFormdata('like-dislike-series', 'post', null, body, true);
+  const response = await apiFormdata(
+    'like-dislike-series',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -260,7 +374,13 @@ const fetchSearchSeries = async body => {
 };
 
 const updatePlayCountApi = async body => {
-  const response = await apiFormdata('update-play-count', 'post', null, body, true);
+  const response = await apiFormdata(
+    'update-play-count',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -270,7 +390,13 @@ const getCountry = async body => {
 };
 
 const getAuthorData = async body => {
-  const response = await apiFormdata('get-author-data', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-author-data',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -280,7 +406,13 @@ const getAuthors = async body => {
 };
 
 const getAllCategoriesData = async body => {
-  const response = await apiFormdata('get-all-category', 'post', null, body, true);
+  const response = await apiFormdata(
+    'get-all-category',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
@@ -295,28 +427,39 @@ const likeComment = async body => {
 };
 
 const dislikeComment = async body => {
-  const response = await apiFormdata('dislike-comment', 'post', null, body, true);
+  const response = await apiFormdata(
+    'dislike-comment',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const makeCommentInEpisode = async body => {
-  const response = await apiFormdata('make-comment-in-episode', 'post', null, body, true);
+  const response = await apiFormdata(
+    'make-comment-in-episode',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
 const addShowLog = async body => {
-  const response = await apiFormdata('ad-show-log-insert', 'post', null, body, true);
+  const response = await apiFormdata(
+    'ad-show-log-insert',
+    'post',
+    null,
+    body,
+    true,
+  );
   return response;
 };
 
-
 export const defaultAppAnalytics = firebase.analytics();
-
-
-
-
-
-
 
 export {
   addShowLog,
@@ -353,5 +496,5 @@ export {
   dislikeComment,
   makeCommentInEpisode,
   getPlanData,
-  getAuthors
+  getAuthors,
 };

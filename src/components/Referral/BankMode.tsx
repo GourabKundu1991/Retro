@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 interface BankModeInterface {
   onChange?: (data: any) => void;
-  availableAmount: number
+  availableAmount: number;
 }
 
 const BankMode: FC<BankModeInterface> = ({ onChange, availableAmount = 0 }) => {
@@ -16,15 +16,14 @@ const BankMode: FC<BankModeInterface> = ({ onChange, availableAmount = 0 }) => {
     account_number: '',
     confirm_account_number: '',
     account_holder_name: '',
-    amount: 0
+    amount: 0,
   });
 
   const _onChange = (key: string, value: string) => {
-
-    if(key === 'amount'){
-      if(+value > +availableAmount){
-        Alert.alert("Your available amount is "+availableAmount)
-        return
+    if (key === 'amount') {
+      if (+value > +availableAmount) {
+        Alert.alert('.', 'Your available amount is ' + availableAmount);
+        return;
       }
     }
     const updated = {
@@ -44,14 +43,14 @@ const BankMode: FC<BankModeInterface> = ({ onChange, availableAmount = 0 }) => {
         style={styles.input}
         placeholder={t('bank_name')}
         placeholderTextColor="#3C3C3C"
-        onChangeText={(text) => _onChange('bank_name', text)}
+        onChangeText={text => _onChange('bank_name', text)}
       />
       <TextInput
         value={bankData.ifsc_code}
         style={styles.input}
         placeholder={t('ifsc')}
         placeholderTextColor="#3C3C3C"
-        onChangeText={(text) => _onChange('ifsc_code', text)}
+        onChangeText={text => _onChange('ifsc_code', text)}
       />
       <TextInput
         value={bankData.account_number}
@@ -60,7 +59,7 @@ const BankMode: FC<BankModeInterface> = ({ onChange, availableAmount = 0 }) => {
         maxLength={16}
         keyboardType="number-pad"
         placeholderTextColor="#3C3C3C"
-        onChangeText={(text) => _onChange('account_number', text)}
+        onChangeText={text => _onChange('account_number', text)}
       />
       <TextInput
         value={bankData.confirm_account_number}
@@ -68,23 +67,27 @@ const BankMode: FC<BankModeInterface> = ({ onChange, availableAmount = 0 }) => {
         keyboardType="number-pad"
         placeholder={t('conf_account_num')}
         placeholderTextColor="#3C3C3C"
-        onChangeText={(text) => _onChange('confirm_account_number', text)}
+        onChangeText={text => _onChange('confirm_account_number', text)}
       />
       <TextInput
         value={bankData.account_holder_name}
         style={styles.input}
         placeholder={t('holder_name')}
         placeholderTextColor="#3C3C3C"
-        onChangeText={(text) => _onChange('account_holder_name', text)}
+        onChangeText={text => _onChange('account_holder_name', text)}
       />
 
       <TextInput
-        value={(bankData.amount != null && bankData?.amount !== 0) ? String(bankData.amount) : ""}
+        value={
+          bankData.amount != null && bankData?.amount !== 0
+            ? String(bankData.amount)
+            : ''
+        }
         style={styles.input}
-        keyboardType='number-pad'
+        keyboardType="number-pad"
         placeholder={t('withdraw_amount')}
         placeholderTextColor="#3C3C3C"
-        onChangeText={(text) => _onChange('amount', text)}
+        onChangeText={text => _onChange('amount', text)}
       />
     </View>
   );
