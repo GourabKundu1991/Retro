@@ -77,7 +77,7 @@ const PaymentMethod = ({
                     setSubscriptionDetails(null)
                 }
             } else {
-                // Alert.alert("Oops!", response?.data?.paymentMessage)
+                Alert.alert("Oops!", response?.data?.paymentMessage)
                 setPaymentMessage(response?.data?.paymentMessage)
             }
         }

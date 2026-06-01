@@ -177,7 +177,8 @@ const PlanScreen: FC<{}> = () => {
         updatePaymentStatus(paymentDetailsData, res?.status);
       })
       .catch(err => {
-        Alert.alert('.', err);
+        //Alert.alert('Error', err);
+        console.log(err);
       });
   };
 
@@ -214,7 +215,7 @@ const PlanScreen: FC<{}> = () => {
     updatePaymentStatusData(frmdata)
       .then((res: any) => {
         console.log('updatePaymentStatusData ==> ', res);
-        //  Alert.alert("Oops!!!", JSON.stringify(res))
+        Alert.alert("Oops!!!", JSON.stringify(res))
         handelBannerImage();
         if (res?.data?.status === false) {
           Alert.alert('Oops!!!', 'Payment Failed.');

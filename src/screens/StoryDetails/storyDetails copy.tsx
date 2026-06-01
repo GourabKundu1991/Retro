@@ -825,7 +825,7 @@ const StoryDetails: FC<{
           });
       }
     }).catch(err => {
-      Alert.alert(err.message)
+      Alert.alert('.', err.message)
     })
     // const url = "app://retrofm/tab/StoryDetails/"+storyId    
   }

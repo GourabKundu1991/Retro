@@ -149,7 +149,7 @@ const GoogleSubscriptionPlan = ({
         code: error?.code + "",
         productId: error?.productId + ""
       })
-      // Alert.alert("oops!", error?.message ? error?.message + error?.debugMessage : error?.debugMessage ?? "")
+      Alert.alert("oops!", error?.message ? error?.message + error?.debugMessage : error?.debugMessage ?? "")
     });
     return () => {
       errorSubscription.remove();

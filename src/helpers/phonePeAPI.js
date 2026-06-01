@@ -40,8 +40,7 @@ const initPhonePe = async merchant_id => {
     PhonePePaymentSDK.init(
       ENVIRONMENT,
       merchant_id,
-      // MERCHANTID,
-      'retrofm_flow',
+      merchant_id,
       true,
     )
       .then(result => {
@@ -181,19 +180,22 @@ export const createUserSubscription = async data => {
   const url = BASE_URL + '/v3/recurring/subscription/create';
 
   const payload = {
-    merchantId: data?.merchant_id,
-    merchantSubscriptionId: data?.subscriptionId,
-    merchantUserId: data?.merchant_user_id,
+    merchantId: String(data?.merchant_id),
+    merchantSubscriptionId: String(data?.subscriptionId),
+    merchantUserId: String(data?.merchant_user_id),
     authWorkflowType: 'TRANSACTION', // "PENNY_DROP",// "TRANSACTION",
-    amount: data?.amount,
+    amount: Number(data?.amount),
     amountType: 'FIXED',
     frequency: data?.frequency,
     recurringCount: data?.recurringCount,
-    mobileNumber: data?.phonenumber,
-    deviceContext: {
-      phonePeVersionCode: versioncode, //Only for ANDROID
-    },
+    mobileNumber: data?.phonenumber
   };
+
+  if (versioncode) {
+    payload.deviceContext = {
+      phonePeVersionCode: versioncode,
+    };
+  }
 
   console.log('createUserSubscription ===> ', payload);
 
