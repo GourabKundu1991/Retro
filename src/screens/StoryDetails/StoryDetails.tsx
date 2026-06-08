@@ -29,10 +29,20 @@ const StoryDetails = () => {
   const [storyDetails, setStoryDetails] = useState<any>(null)
   // const [episodes, setEpisodes] = useState<Array<any>>([])
 
-  useEffect(() => {
+  /* useEffect(() => {
+    console.log("storyId dsfd: ", storyId);
     store.dispatch(setTrailerAudioData(null))
     _getStoryDetails()  
-  }, [])
+  }, []) */
+
+  useEffect(() => {
+    if (!storyId) return;
+  
+    console.log("storyId:", storyId);
+  
+    store.dispatch(setTrailerAudioData(null));
+    _getStoryDetails();
+  }, [storyId]);
 
   const _getStoryDetails = async () => {
     let body = {
