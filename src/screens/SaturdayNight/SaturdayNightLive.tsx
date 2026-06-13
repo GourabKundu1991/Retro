@@ -9,6 +9,7 @@ import {
   ToastAndroid,
   Keyboard,
   Platform,
+  ImageBackground,
 } from 'react-native';
 import React, {
   ComponentType,
@@ -71,19 +72,19 @@ const SaturdayNightLive = () => {
     (state: any) => state?.saturdayNight
   );
   console.log(upcomingEvents);
-  
+
   const [showAd, setShowAd] = useState(false)
   const [commentValue, setCommentValue] = useState('')
 
   const AD_KEY = `WATCHED_ADS_`;
 
   useEffect(() => {
-  const clearWatchedAds = async () => {
-    await AsyncStorage.removeItem(AD_KEY);
-  };
+    const clearWatchedAds = async () => {
+      await AsyncStorage.removeItem(AD_KEY);
+    };
 
-  clearWatchedAds();
-}, []);
+    clearWatchedAds();
+  }, []);
 
   const adsTimeline = upcomingEvents.ad_details.map((ad: any) => ({
     id: ad.ad_id,
@@ -163,8 +164,8 @@ const SaturdayNightLive = () => {
     const interval = setInterval(async () => {
       const offset = getLiveOffsetSeconds(upcomingEvents.saturday_night_date);
       const watchedAds = await getWatchedAds();
-      console.log('watchedAds ',watchedAds);
-      console.log('adsTimeline',adsTimeline);
+      console.log('watchedAds ', watchedAds);
+      console.log('adsTimeline', adsTimeline);
 
       const adToPlay = adsTimeline.find(
         (ad: any) =>
@@ -172,9 +173,9 @@ const SaturdayNightLive = () => {
           // offset < ad.time + ad.duration &&
           !watchedAds.includes(ad.id + '')
       );
-      console.log('adToPlay ',adToPlay);
+      console.log('adToPlay ', adToPlay);
 
-      console.log('currentAdRef ',currentAdRef);
+      console.log('currentAdRef ', currentAdRef);
 
 
       if (adToPlay && !currentAdRef.current) {
@@ -270,97 +271,99 @@ const SaturdayNightLive = () => {
   /* -------------------- UI -------------------- */
   return (
     <KeyboardProvider>
-    <KeyboardAvoidingView
-      style={{ flex: 1 }}
-      // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      behavior='padding'
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior='padding'
       // keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 80}
-    >
-      <View style={styles.container}>
-        <HomeHeader showBack showSearch={false} />
-        <View style={styles.content}>
-          <View style={styles.row}>
-            <View style={styles.bannerContainer}>
-              <FastImage
-                source={{ uri: upcomingEvents?.image1 }}
-                style={styles.bannerImage}
-                resizeMode="cover"
+      >
+        <View style={styles.container}>
+          <HomeHeader showBack showSearch={false} />
+          <View style={styles.content}>
+            <ImageBackground source={{ uri: upcomingEvents?.banner_image }} resizeMode="cover" style={{ justifyContent: 'center', height: 250, padding: 15 }}>
+              <View style={styles.row}>
+                <View style={styles.bannerContainer}>
+                  <FastImage
+                    source={{ uri: upcomingEvents?.image1 }}
+                    style={styles.bannerImage}
+                    resizeMode="cover"
+                  />
+                </View>
+                <View>
+                  <Text style={styles.storyname}>
+                    {upcomingEvents?.name ?? 'No Story Name'}
+                  </Text>
+                  <LiveCountdown
+                    startDateTime={upcomingEvents?.saturday_night_date ? upcomingEvents?.saturday_night_date : '2026-01-01T22:00:00'}
+                    duration={upcomingEvents?.total_duration ? upcomingEvents?.total_duration : "00:20:14"}
+                    containerStyle={{ bottom: 80, width: 200, backgroundColor: "transparent", left: '50%', transform: [{ translateX: '-50%' }] }}
+                  />
+                </View>
+              </View>
+            </ImageBackground>
+            <View style={{ marginTop: 5 }}>
+              <Slider
+                minimumValue={0}
+                maximumValue={progress.duration || 1}
+                value={progress.position}
+                disabled
+                onSlidingComplete={(value) => TrackPlayer.seekTo(value)}
+                minimumTrackTintColor="#FF0000"
+                maximumTrackTintColor="#d6cccc"
+                style={{ marginTop: 15 }}
               />
+              <View style={styles.playerRow}>
+                <Text style={styles.progress}>
+                  {formatTime(progress.position.toFixed(0))}
+                </Text>
+
+                <TouchableOpacity
+                  style={styles.playButton}
+                  onPress={onPlayPausePress}
+                >
+                  {playerState === State.Playing ? (
+                    <AntDesign name="pause" size={25} color="#000" />
+                  ) : (
+                    <Feather name="play" size={25} color="#000" />
+                  )}
+                </TouchableOpacity>
+
+                <Text style={styles.progress}>
+                  {formatTime(progress.duration?.toFixed(0) || '0')}
+                </Text>
+              </View>
             </View>
-            <View>
-              <Text style={styles.storyname}>
-                {upcomingEvents?.name ?? 'No Story Name'}
-              </Text>
-              <LiveCountdown
-                startDateTime={upcomingEvents?.saturday_night_date ? upcomingEvents?.saturday_night_date : '2026-01-01T22:00:00'}
-                duration={upcomingEvents?.total_duration ? upcomingEvents?.total_duration : "00:20:14"}
-                containerStyle={{ bottom: 30, backgroundColor: "transparent", left: '50%', transform: [{ translateX: '-50%' }] }}
-              />
-            </View>
-          </View>
-          <View style={{ marginTop: 5 }}>
-            <Slider
-              minimumValue={0}
-              maximumValue={progress.duration || 1}
-              value={progress.position}
-              disabled
-              onSlidingComplete={(value) => TrackPlayer.seekTo(value)}
-              minimumTrackTintColor="#FF0000"
-              maximumTrackTintColor="#d6cccc"
-              style={{ marginTop: 15 }}
-            />
-            <View style={styles.playerRow}>
-              <Text style={styles.progress}>
-                {formatTime(progress.position.toFixed(0))}
-              </Text>
 
-              <TouchableOpacity
-                style={styles.playButton}
-                onPress={onPlayPausePress}
-              >
-                {playerState === State.Playing ? (
-                  <AntDesign name="pause" size={25} color="#000" />
-                ) : (
-                  <Feather name="play" size={25} color="#000" />
-                )}
-              </TouchableOpacity>
+            {/* <View style={{ flex: 1, marginTop: 20 }}> */}
+            <CommentSection isLive heading={t('live_comments')} storyid={upcomingEvents?.id} />
+            {/* </View> */}
 
-              <Text style={styles.progress}>
-                {formatTime(progress.duration?.toFixed(0) || '0')}
-              </Text>
-            </View>
-          </View>
-
-          {/* <View style={{ flex: 1, marginTop: 20 }}> */}
-          <CommentSection isLive heading={t('live_comments')} storyid={upcomingEvents?.id} />
-          {/* </View> */}
-
-          <View style={[styles.inputContainer, { marginBottom: insets.bottom }]}>
-            <TextInput
-              multiline
-              scrollEnabled
-              style={styles.input}
-              placeholder={t('type_here')}
-              placeholderTextColor={'#d0c3c3'}
-              value={commentValue}
-              onChangeText={setCommentValue}
+            <View style={[styles.inputContainer, { marginBottom: insets.bottom }]}>
+              <TextInput
+                multiline
+                scrollEnabled
+                style={styles.input}
+                placeholder={t('type_here')}
+                placeholderTextColor={'#d0c3c3'}
+                value={commentValue}
+                onChangeText={setCommentValue}
               // textAlignVertical='top'
-            />
-            <TouchableOpacity style={styles.commentButton} onPress={sendCommentToFirestore}>
-              <Text style={styles.commentButtonLabel}>{t('send')}</Text>
-            </TouchableOpacity>
+              />
+              <TouchableOpacity style={styles.commentButton} onPress={sendCommentToFirestore}>
+                <Text style={styles.commentButtonLabel}>{t('send')}</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </View>
 
 
-        <AdsPopup
-          visible={showAd}
+          <AdsPopup
+            visible={showAd}
+            // visible={true}
+            currentAd={currentAdRef}
           // visible={true}
-          currentAd={currentAdRef}
-        // visible={true}
-        />
-      </View>
-    </KeyboardAvoidingView>
+          />
+        </View>
+      </KeyboardAvoidingView>
     </KeyboardProvider>
   );
 };
