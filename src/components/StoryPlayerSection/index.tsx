@@ -61,14 +61,15 @@ const StoryPlayerSection = ({ storyData = null }: any) => {
         useRewardedAds();
 
 
+    
     useEffect(() => {
-        const listner = BackHandler.addEventListener('hardwareBackPress', () => {
-            dispatch(setIsPlayingAudioOrTrailer(null))
-            return false;
-        })
-
-        return () => listner.remove()
-    }, [])
+        const listener = BackHandler.addEventListener(
+            'hardwareBackPress',
+            () => false
+        );
+    
+        return () => listener.remove();
+    }, []);
 
     // Persist last duration
     useEffect(() => {

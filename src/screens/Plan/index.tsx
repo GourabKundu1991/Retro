@@ -214,8 +214,11 @@ const PlanScreen: FC<{}> = () => {
 
     updatePaymentStatusData(frmdata)
       .then((res: any) => {
-        console.log('updatePaymentStatusData ==> ', res);
-        Alert.alert("Oops!!!", JSON.stringify(res))
+        //console.log('updatePaymentStatusData ==> ', res);
+        Alert.alert(
+          'Status',
+          res?.data?.message
+        );
         handelBannerImage();
         if (res?.data?.status === false) {
           Alert.alert('Oops!!!', 'Payment Failed.');
